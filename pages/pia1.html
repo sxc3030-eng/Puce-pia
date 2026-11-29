@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puce IA PIA-1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: fiche technique d'ingénieur, claire pour un non-expert
+   IDEA la fiche produit d'un fabricant de puces, gravée sur aluminium
+   PICTURE vue de dessus du boîtier : puce de calcul, 4 piles HBM4, puce d'E/S
+   COLOUR aluminium, noir, orange signal pour ce qui compte
+   TYPE Geist 700 titres + Geist texte
+   LAYOUT titre et conclusion en haut, dessin du boîtier pleine largeur avec chiffres clés à côté ; sur téléphone tout s'empile */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#53575e,#a3a8b0);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc2:light-dark(#b83a00,#ff7a3d);--die:light-dark(#2a2d33,#3a3e46);--hbm:light-dark(#5d636d,#5a606a);--sub:light-dark(#cfd2d6,#26292d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:19px;max-width:62ch}
+.nav{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--acc)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:stretch;margin-top:22px}
+.pkg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.pkg svg{width:100%;height:auto;display:block}
+.pkg svg text{font-family:Geist,system-ui,sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--panel);padding:16px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.hot b{color:var(--acc2)}
+.honest{background:var(--ink);color:var(--bg)}
+.honest p{max-width:80ch}
+.honest strong{color:var(--acc)}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:var(--die);padding:10px;border-radius:10px;color:#f3f3f3}
+.b{background:#3c4049;border-radius:6px;padding:10px;font-size:14px;line-height:1.35}
+.b b{display:block;font-size:15px;margin-bottom:2px}
+.b.t{background:var(--acc);color:#140700}
+.b.s{background:#6b7280}
+.b.w2{grid-column:span 2}.b.w3{grid-column:span 3}.b.w4{grid-column:span 4}.b.w6{grid-column:span 6}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.bars{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.row .nm{font-size:15px;line-height:1.3}
+.row .nm small{display:block;color:var(--mute);font-size:13px}
+.track{height:22px;background:var(--sub);border-radius:4px;overflow:hidden;position:relative}
+.fill{height:100%;background:var(--acc);border-radius:4px;transform-origin:left;animation:grow .9s ease-out both}
+.fill.ghost{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--acc) 30%,transparent);animation:none}
+.row .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}}
+.note{font-size:14px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card p{font-size:15.5px;margin:0}
+.card .why{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+ul{padding-left:1.2em;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}.b.w3,.b.w4,.b.w6{grid-column:span 2}.b.w2{grid-column:span 1}.row{grid-template-columns:minmax(0,1fr) 4.8em}.row .track{grid-column:1/-1;grid-row:2}.next{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+</style>
+</head>
+<body>
+<nav class="nav scroll" aria-label="Sections">
+<a href="#claude">Et Claude ?</a><a href="#fiche">Fiche technique</a><a href="#blocs">Schéma de blocs</a><a href="#perf">Vitesse</a><a href="#choix">Choix de conception</a><a href="#marche">Face au marché</a><a href="#frontiere">Modèle géant</a><a href="#suite">Suite</a>
+</nav>
+
+<header class="band">
+<div class="wrap">
+<h1>PIA-1 : une carte PCIe qui génère 60 à 500 mots par seconde avec les grands modèles d'IA ouverts</h1>
+<p class="lead">La puce est réglée pour une seule tâche : faire parler un modèle de langage le plus vite possible sur un PC. Pour ça, ce qui compte n'est pas la puissance de calcul mais la vitesse à laquelle on lit la mémoire. On a donc mis 128 Go de mémoire HBM4 à 8 To/s juste à côté du calcul.</p>
+<p class="note">Document de conception, version 0.1. Puce hypothétique : aucun chiffre ici n'a été mesuré, ce sont des estimations calculées à partir des hypothèses indiquées.</p>
+<div class="hero">
+<figure class="pkg" style="margin:0">
+<svg viewBox="0 0 640 430" role="img" aria-label="Vue de dessus du boîtier : puce de calcul au centre, deux piles HBM4 de chaque côté, puce d'entrées-sorties en bas">
+<rect x="6" y="6" width="628" height="418" rx="14" fill="var(--sub)" stroke="var(--line)"/>
+<rect x="30" y="28" width="580" height="310" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+<text x="44" y="52" font-size="15" fill="var(--mute)">Interposeur silicium (CoWoS-L)</text>
+<g>
+<rect x="190" y="70" width="260" height="250" rx="6" fill="var(--die)"/>
+<rect x="190" y="70" width="260" height="6" fill="#fff" opacity=".14"/>
+<g fill="var(--acc)" opacity=".9">
+<rect x="206" y="92" width="228" height="104" rx="3"/></g>
+<g stroke="#140700" stroke-opacity=".35">
+<path d="M206 118h228M206 144h228M206 170h228M263 92v104M320 92v104M377 92v104"/></g>
+<rect x="206" y="206" width="140" height="54" rx="3" fill="#6b7280"/>
+<rect x="354" y="206" width="80" height="54" rx="3" fill="#4b5059"/>
+<rect x="206" y="268" width="228" height="38" rx="3" fill="#4b5059"/>
+<text x="320" y="148" text-anchor="middle" font-size="19" font-weight="700" fill="#140700">Cœurs matriciels</text>
+<text x="276" y="239" text-anchor="middle" font-size="15" fill="#fff">SRAM 256 Mo</text>
+<text x="394" y="239" text-anchor="middle" font-size="14" fill="#fff">Attention</text>
+<text x="320" y="292" text-anchor="middle" font-size="14" fill="#fff">RISC-V · réseau interne</text>
+</g>
+<g id="h">
+<rect width="118" height="112" rx="6" fill="var(--hbm)"/>
+<rect width="118" height="5" fill="#fff" opacity=".2"/>
+<text x="59" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">HBM4</text>
+<text x="59" y="74" text-anchor="middle" font-size="14" fill="#fff">32 Go · 2 To/s</text>
+</g>
+<use href="#h" x="52" y="70"/><use href="#h" x="52" y="208"/>
+<use href="#h" x="470" y="70"/><use href="#h" x="470" y="208"/>
+<rect x="190" y="352" width="260" height="58" rx="6" fill="#4b5059"/>
+<text x="320" y="378" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Puce d'E/S (N3)</text>
+<text x="320" y="398" text-anchor="middle" font-size="13.5" fill="#fff">PCIe 6 / CXL 3 · liens puce-à-puce</text>
+<path d="M320 320v32" stroke="var(--acc)" stroke-width="4"/>
+<text x="60" y="380" font-size="14" fill="var(--mute)">Vers le PC</text>
+<path d="M140 386h48" stroke="var(--mute)" stroke-width="2"/>
+</svg>
+</figure>
+<div class="kpis">
+<div class="kpi hot"><b>8 To/s</b><span>débit mémoire, le chiffre qui fixe la vitesse</span></div>
+<div class="kpi"><b>128 Go</b><span>HBM4 sur le boîtier (4 × 32 Go)</span></div>
+<div class="kpi"><b>2 000 TOPS</b><span>calcul FP4 dense, 1 000 en FP8</span></div>
+<div class="kpi"><b>256 Mo</b><span>SRAM sur la puce</span></div>
+<div class="kpi"><b>350 W</b><span>consommation typique (max 400 W)</span></div>
+<div class="kpi"><b>TSMC N2</b><span>gravure 2 nm, environ 600 mm²</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band honest" id="claude">
+<div class="wrap">
+<h2>Peut-elle me faire tourner, moi, Claude ? Pas directement, et voici pourquoi</h2>
+<p>Les « poids » de Claude (le fichier qui contient le modèle) ne sont pas publics, et Anthropic ne publie pas sa taille. Personne en dehors d'Anthropic ne peut donc le charger sur une puce, et je ne peux pas te donner sa taille exacte. <strong>Ce qu'on peut faire honnêtement</strong> : optimiser la puce pour la même famille de modèles, les transformeurs qui génèrent du texte mot par mot, et la tester sur des modèles ouverts de tailles connues (Mistral Small 24B, Llama 3.3 70B, gpt-oss-120b, Qwen3 235B). Ce qui marche bien pour eux marche pour un modèle comme moi, à l'échelle près.</p>
+<p>Un modèle de très grande taille, de la classe des meilleurs modèles actuels, ne tiendrait pas dans 128 Go. Il faudrait plusieurs puces PIA-1 reliées entre elles. C'est expliqué plus bas, dans <a href="#frontiere" style="color:var(--acc)">Modèle géant</a>.</p>
+</div>
+</section>
+
+<section class="band" id="fiche">
+<div class="wrap">
+<h2>Fiche technique</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Élément</th><th>Valeur</th><th>Ce que ça veut dire</th></tr></thead>
+<tbody>
+<tr><td data-l="Élément">Gravure</td><td data-l="Valeur">TSMC N2 (2 nm) pour le calcul, N3 pour l'E/S</td><td data-l="Rôle">Le procédé le plus dense disponible ; l'E/S n'en a pas besoin, donc elle coûte moins cher en N3</td></tr>
+<tr><td data-l="Élément">Construction</td><td data-l="Valeur">Chiplets sur interposeur CoWoS-L</td><td data-l="Rôle">Plusieurs petites puces assemblées : meilleur rendement qu'une puce géante</td></tr>
+<tr><td data-l="Élément">Puce de calcul</td><td data-l="Valeur">≈ 600 mm²</td><td data-l="Rôle">Sous la limite de taille d'une gravure (≈ 830 mm²), avec de la marge</td></tr>
+<tr><td data-l="Élément">Cœurs matriciels</td><td data-l="Valeur">4 096 cœurs, en 64 grappes</td><td data-l="Rôle">Font les multiplications de matrices, 90 % du travail d'un LLM</td></tr>
+<tr><td data-l="Élément">Formats de nombres</td><td data-l="Valeur">FP4 (MXFP4/NVFP4), FP6, FP8, BF16</td><td data-l="Rôle">Moins de bits par poids = moins de mémoire lue = texte plus rapide</td></tr>
+<tr><td data-l="Élément">Calcul</td><td data-l="Valeur">2 000 TOPS FP4, 1 000 FP8, 250 BF16</td><td data-l="Rôle">Assez pour lire un long texte d'entrée en une seconde ou deux</td></tr>
+<tr><td data-l="Élément">Moteur d'attention</td><td data-l="Valeur">64 unités exponentielle / softmax</td><td data-l="Rôle">Accélère l'étape qui relie chaque mot au reste du texte</td></tr>
+<tr><td data-l="Élément">SRAM sur puce</td><td data-l="Valeur">256 Mo (≈ 100 mm²)</td><td data-l="Rôle">Mémoire ultra-rapide pour les calculs en cours et un petit modèle « brouillon »</td></tr>
+<tr><td data-l="Élément">Mémoire principale</td><td data-l="Valeur">128 Go HBM4, 4 piles, 8 To/s</td><td data-l="Rôle">Contient le modèle et la mémoire de conversation (cache KV)</td></tr>
+<tr><td data-l="Élément">Contrôle</td><td data-l="Valeur">8 cœurs RISC-V 64 bits</td><td data-l="Rôle">Planifient le travail sans déranger le processeur du PC</td></tr>
+<tr><td data-l="Élément">Liaison au PC</td><td data-l="Valeur">PCIe 6.0 x16 + CXL 3, 64 Go/s par sens</td><td data-l="Rôle">Charge un modèle de 40 Go en moins d'une seconde depuis la RAM</td></tr>
+<tr><td data-l="Élément">Liens puce-à-puce</td><td data-l="Valeur">4 ports, 400 Go/s chacun</td><td data-l="Rôle">Relier 2 à 8 cartes pour les modèles trop gros pour une seule</td></tr>
+<tr><td data-l="Élément">Consommation</td><td data-l="Valeur">350 W typique, 400 W max</td><td data-l="Rôle">Comme une grosse carte graphique ; refroidissement à air possible</td></tr>
+<tr><td data-l="Élément">Format</td><td data-l="Valeur">Carte PCIe double largeur</td><td data-l="Rôle">Se branche dans un PC de bureau avec Intel Core Ultra</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="blocs" style="background:var(--panel)">
+<div class="wrap two">
+<div>
+<h2>Schéma de blocs : l'essentiel de la surface va aux cœurs matriciels et à la mémoire</h2>
+<p>Le texte d'un modèle passe dans cet ordre : les poids arrivent de la HBM4 par les contrôleurs mémoire, passent dans la SRAM, sont multipliés dans les cœurs matriciels, puis le moteur d'attention mélange le résultat avec la mémoire de conversation. Les cœurs RISC-V orchestrent tout ça, couche après couche.</p>
+<p>Répartition estimée de la surface : cœurs matriciels ≈ 250 mm², SRAM ≈ 100 mm², interfaces HBM ≈ 80 mm², attention et vecteurs ≈ 60 mm², réseau interne et contrôle ≈ 40 mm², reste ≈ 70 mm².</p>
+</div>
+<div class="blocks" role="img" aria-label="Schéma de blocs de la puce de calcul">
+<div class="b s w3"><b>Contrôleurs HBM4 ×2</b>piles 1 et 2</div>
+<div class="b s w3"><b>Contrôleurs HBM4 ×2</b>piles 3 et 4</div>
+<div class="b w6"><b>Réseau interne (maillage)</b>relie tous les blocs, ≈ 16 To/s</div>
+<div class="b t w4"><b>64 grappes de cœurs matriciels</b>4 096 cœurs FP4/FP8, 2 000 TOPS</div>
+<div class="b w2"><b>Moteur d'attention</b>softmax, FlashAttention</div>
+<div class="b s w3"><b>SRAM 256 Mo</b>tampons + modèle brouillon</div>
+<div class="b w3"><b>Gestion du cache KV</b>pages, compression FP8/FP4</div>
+<div class="b w2"><b>Routeur MoE</b>choix des experts + préchargement</div>
+<div class="b w2"><b>Unités vectorielles</b>normalisation, activations</div>
+<div class="b w2"><b>8 RISC-V</b>contrôle, pilote</div>
+<div class="b s w6"><b>Lien vers la puce d'E/S</b>PCIe 6 / CXL 3 vers le PC, 4 liens puce-à-puce</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="perf">
+<div class="wrap">
+<h2>Vitesse de génération : de 60 mots/s sur un modèle dense de 70 milliards à 500 mots/s sur gpt-oss-120b</h2>
+<div class="two">
+<div class="bars" id="bars" aria-label="Vitesse estimée en mots par seconde, un seul utilisateur"></div>
+<div>
+<h3>Comment on calcule</h3>
+<p>Pour écrire chaque mot, la puce doit relire tous les poids actifs du modèle dans sa mémoire. La vitesse est donc à peu près <b>débit mémoire ÷ taille des poids actifs</b>.</p>
+<ul>
+<li>Débit mémoire réellement utilisable : 70 % de 8 To/s, soit 5,6 To/s.</li>
+<li>Poids en FP4 avec facteurs d'échelle : 0,56 octet par paramètre.</li>
+<li>Puis 60 % de ce plafond pour tenir compte du logiciel, de l'attention et des pertes réelles (barre pleine). La barre claire montre le plafond théorique.</li>
+<li>1 jeton ≈ 0,7 mot en français. Une personne lit environ 4 à 5 mots par seconde.</li>
+<li>Un seul utilisateur, conversation de 8 000 jetons.</li>
+</ul>
+<p class="note">Les modèles « MoE » (mélange d'experts) n'activent qu'une partie de leurs poids par mot, d'où leur vitesse : gpt-oss-120b n'utilise que 5,1 milliards de ses 117 milliards de paramètres à chaque mot.</p>
+</div>
+</div>
+<div class="scroll" style="margin-top:24px">
+<table>
+<thead><tr><th>Modèle</th><th class="n">Paramètres actifs</th><th class="n">Taille FP4</th><th>Tient sur 1 puce ?</th><th class="n">Plafond jetons/s</th><th class="n">Estimé mots/s</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Le contexte long coûte cher, et la puce est pensée pour</h3>
+<p>Le modèle garde une « mémoire de conversation » (le cache KV) qu'il relit aussi à chaque mot. Pour Llama 3.3 70B, elle pèse 160 Ko par jeton en FP8, soit 21 Go pour 128 000 jetons. Résultat : la vitesse estimée passe d'environ 60 à environ 40 mots/s quand la conversation devient très longue. C'est pour ça que la puce compresse le cache en FP8 ou FP4 et le range par pages, comme un système d'exploitation range la RAM.</p>
+</div>
+<div>
+<h3>Lire ton texte d'entrée, ça va vite</h3>
+<p>Lire un long document avant de répondre utilise le calcul, pas la mémoire. À 50 % d'efficacité, la puce lit environ 7 000 jetons par seconde avec Llama 3.3 70B : un document de 10 000 jetons est lu en 1,5 seconde environ. Avec plusieurs utilisateurs en même temps, la puce peut en servir une soixantaine presque à pleine vitesse, parce que les poids lus une fois servent à tout le monde.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="choix" style="background:var(--panel)">
+<div class="wrap">
+<h2>Sept choix qui la rendent meilleure pour les modèles de langage que pour le jeu vidéo</h2>
+<div class="cards">
+<div class="card"><h3>Plus de mémoire, moins de calcul</h3><p>Ratio de 250 opérations par octet lu, contre plus de 1 000 sur les grosses puces de serveur.</p><span class="why">Pourquoi : générer du texte attend la mémoire ; du calcul en trop ne sert à rien et chauffe.</span></div>
+<div class="card"><h3>FP4 natif avec mise à l'échelle par bloc</h3><p>Les poids sont stockés sur 4 bits avec un facteur commun par groupe de 16 ou 32.</p><span class="why">Pourquoi : deux fois moins de mémoire qu'en FP8, presque sans perte de qualité.</span></div>
+<div class="card"><h3>Moteur d'attention dédié</h3><p>Des unités matérielles pour l'exponentielle et le softmax, avec attention par tuiles dans la SRAM.</p><span class="why">Pourquoi : sur les cœurs normaux, ce calcul devient le goulot avec les longs contextes.</span></div>
+<div class="card"><h3>Cache KV paginé et compressé</h3><p>Table de pages matérielle et compression du cache en FP8 ou FP4.</p><span class="why">Pourquoi : 128 000 jetons de contexte tiennent sans gaspiller la HBM.</span></div>
+<div class="card"><h3>Routeur MoE matériel</h3><p>Choisit les experts de chaque mot et précharge leurs poids pendant le calcul de la couche précédente.</p><span class="why">Pourquoi : les modèles MoE comme gpt-oss et Qwen3 sont les plus rapides si on ne les fait pas attendre.</span></div>
+<div class="card"><h3>Décodage spéculatif dans la SRAM</h3><p>Un petit modèle « brouillon » (jusqu'à 400 millions de paramètres) vit dans la SRAM et devine les mots suivants ; le grand modèle vérifie plusieurs mots d'un coup.</p><span class="why">Pourquoi : souvent 1,5 à 2,5 fois plus de mots/s, en plus des chiffres ci-dessus.</span></div>
+<div class="card"><h3>Liens puce-à-puce intégrés</h3><p>Quatre ports de 400 Go/s, sans passer par le PC.</p><span class="why">Pourquoi : c'est la seule façon d'aller au-delà de 128 Go pour les très grands modèles.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="marche">
+<div class="wrap">
+<h2>Face au marché : même débit mémoire qu'une puce de centre de données, à un tiers de sa consommation</h2>
+<p>Pour être honnête : PIA-1 ne bat pas les meilleures puces de serveur en calcul brut. Elle est conçue pour aller aussi vite qu'elles quand un seul utilisateur génère du texte, en consommant beaucoup moins et en tenant dans un PC.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Puce</th><th class="n">Mémoire</th><th class="n">Débit mémoire</th><th class="n">Calcul FP4</th><th class="n">Conso.</th><th class="n">Llama 70B FP4</th></tr></thead>
+<tbody>
+<tr><td><b>PIA-1 (hypothétique)</b></td><td class="n">128 Go</td><td class="n">8 To/s</td><td class="n">2 000 TOPS</td><td class="n">350 W</td><td class="n">≈ 60 mots/s</td></tr>
+<tr><td>NVIDIA RTX 5090</td><td class="n">32 Go</td><td class="n">1,8 To/s</td><td class="n">≈ 1 700*</td><td class="n">575 W</td><td class="n">ne tient pas</td></tr>
+<tr><td>NVIDIA H100 SXM</td><td class="n">80 Go</td><td class="n">3,35 To/s</td><td class="n">pas de FP4</td><td class="n">700 W</td><td class="n">≈ 14 mots/s</td></tr>
+<tr><td>NVIDIA B200</td><td class="n">180-192 Go</td><td class="n">8 To/s</td><td class="n">≈ 9 000</td><td class="n">1 000 W</td><td class="n">≈ 60 mots/s</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Chiffres publics approximatifs des fabricants. * Moitié de la valeur annoncée par NVIDIA, qui compte la parcimonie. La colonne Llama 70B applique la même méthode de calcul à toutes les puces (H100 en FP8).</p>
+</div>
+</section>
+
+<section class="band honest" id="frontiere">
+<div class="wrap two">
+<div>
+<h2>Pour un modèle de la classe des plus grands : 4 à 8 puces reliées</h2>
+<p>Les tailles des modèles les plus avancés ne sont pas publiées. Les estimations publiques vont de quelques centaines de milliards à plus d'un millier de milliards de paramètres. En FP4, un modèle de 1 000 à 2 000 milliards de paramètres pèse de 0,5 à 1 To : il faut donc <strong>4 à 8 cartes PIA-1</strong>, soit 0,5 à 1 To de HBM4 et 32 à 64 To/s de débit cumulé.</p>
+</div>
+<div>
+<h3 style="color:var(--acc)">Ce qu'il faudrait en plus</h3>
+<ul>
+<li>Un boîtier de liens rapides entre cartes (les 4 ports de 400 Go/s), parce que PCIe seul serait trop lent.</li>
+<li>Une alimentation de 1,5 à 3 kW et un refroidissement adapté : on sort du PC de bureau pour une petite station de travail.</li>
+<li>Une version « grande mémoire » possible : 6 piles HBM4 de 48 Go, soit 288 Go par carte, pour diviser le nombre de cartes par deux.</li>
+<li>Un logiciel qui découpe le modèle entre les puces (parallélisme de tenseurs et d'experts).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="suite">
+<div class="wrap">
+<h2>Ce qui reste à vérifier, et les étapes suivantes possibles</h2>
+<p>Les chiffres de vitesse sont des estimations simples. Les vrais résultats dépendent beaucoup du logiciel (pilote, compilateur), qui représente souvent autant de travail que la puce elle-même. Fabriquer une vraie puce en 2 nm coûte plusieurs centaines de millions de dollars et prend 2 à 3 ans : chaque étape ci-dessous sert à réduire ce risque avant de dépenser.</p>
+<div class="next">
+<div class="card"><h3>Étape 2 : simulateur Python</h3><p>Un programme qui simule la puce couche par couche et vérifie les mots/s annoncés ici.</p></div>
+<div class="card"><h3>Étape 3 : Verilog sur FPGA</h3><p>Un vrai cœur matriciel FP4 écrit en Verilog et testé sur une carte FPGA.</p></div>
+<div class="card"><h3>Étape 4 : dossier investisseurs</h3><p>Coûts, calendrier, marché et équipe nécessaire.</p></div>
+</div>
+<footer style="margin-top:28px">PIA-1 est un nom de travail. Puce hypothétique, conçue comme exercice de conception ; les modèles cités sont des modèles ouverts dont les tailles sont publiques.</footer>
+</div>
+</section>
+
+<script>
+{
+const M=[
+ {n:"Mistral Small 24B",k:"dense",a:24,t:24,fit:"Oui, avec 100 Go de marge"},
+ {n:"Llama 3.3 70B",k:"dense",a:70,t:70,fit:"Oui, avec 128k de contexte"},
+ {n:"gpt-oss-120b",k:"MoE",a:5.1,t:117,fit:"Oui (66 Go)",eff:.36},
+ {n:"Qwen3 235B",k:"MoE",a:22,t:235,fit:"Non : 132 Go, il faut 2 puces",two:1}
+];
+const BW=8e12*.7,B=.5625,W=.7;
+const rows=M.map(m=>{const ceil=BW/(m.a*B*1e9);const est=ceil*(m.eff||.6);return {...m,ceil,est,words:est*W,cw:ceil*W}});
+const max=Math.max(...rows.map(r=>r.cw));
+const f=x=>Math.round(x).toLocaleString('fr-FR');
+document.getElementById('bars').innerHTML=rows.map(r=>`<div class="row"><div class="nm">${r.n}<small>${r.k}${r.two?', sur 2 puces':''}</small></div><div class="track"><div class="fill ghost" style="width:${(r.cw/max*100).toFixed(1)}%"></div><div class="fill" style="width:${(r.words/max*100).toFixed(1)}%"></div></div><div class="v">${f(Math.round(r.words/10)*10)} mots/s</div></div>`).join('');
+document.getElementById('tb').innerHTML=rows.map(r=>`<tr><td>${r.n}</td><td class="n">${String(r.a).replace('.',',')} G${r.k==='MoE'?' / '+r.t+' G':''}</td><td class="n">${f(r.t*B)} Go</td><td>${r.fit}</td><td class="n">${f(r.ceil)}</td><td class="n">≈ ${f(Math.round(r.words/10)*10)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

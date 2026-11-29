@@ -1,0 +1,318 @@
+{
+ "principal": [
+  {
+   "modele": "Mistral Small 24B",
+   "config": "PIA-1",
+   "materiel": "PIA-1",
+   "tient": true,
+   "memoire_go": 14,
+   "jetons_s": 455,
+   "mots_s": 320,
+   "mots_s_prudent": 230,
+   "estimation": 170,
+   "ecart": 87,
+   "part_echanges": 4,
+   "lecture_entree": 24700
+  },
+  {
+   "modele": "Mistral Small 24B",
+   "config": "PIA-6",
+   "materiel": "PIA-6",
+   "tient": true,
+   "memoire_go": 14,
+   "jetons_s": 1307,
+   "mots_s": 920,
+   "mots_s_prudent": 650,
+   "estimation": null,
+   "ecart": null,
+   "part_echanges": 26,
+   "lecture_entree": 118800
+  },
+  {
+   "modele": "Llama 3.3 70B",
+   "config": "PIA-1",
+   "materiel": "PIA-1",
+   "tient": true,
+   "memoire_go": 41,
+   "jetons_s": 154,
+   "mots_s": 110,
+   "mots_s_prudent": 80,
+   "estimation": 60,
+   "ecart": 80,
+   "part_echanges": 2,
+   "lecture_entree": 8000
+  },
+  {
+   "modele": "Llama 3.3 70B",
+   "config": "PIA-6",
+   "materiel": "PIA-6",
+   "tient": true,
+   "memoire_go": 41,
+   "jetons_s": 479,
+   "mots_s": 340,
+   "mots_s_prudent": 240,
+   "estimation": 190,
+   "ecart": 77,
+   "part_echanges": 19,
+   "lecture_entree": 38500
+  },
+  {
+   "modele": "gpt-oss-120b",
+   "config": "PIA-1",
+   "materiel": "PIA-1",
+   "tient": true,
+   "memoire_go": 66,
+   "jetons_s": 1832,
+   "mots_s": 1280,
+   "mots_s_prudent": 860,
+   "estimation": 490,
+   "ecart": 162,
+   "part_echanges": 13,
+   "lecture_entree": 104700
+  },
+  {
+   "modele": "gpt-oss-120b",
+   "config": "PIA-6",
+   "materiel": "PIA-6",
+   "tient": true,
+   "memoire_go": 66,
+   "jetons_s": 2204,
+   "mots_s": 1540,
+   "mots_s_prudent": 1070,
+   "estimation": null,
+   "ecart": null,
+   "part_echanges": 40,
+   "lecture_entree": 502500
+  },
+  {
+   "modele": "Qwen3 235B-A22B",
+   "config": "PIA-1",
+   "materiel": "2 × PIA-1",
+   "tient": true,
+   "memoire_go": 133,
+   "jetons_s": 453,
+   "mots_s": 320,
+   "mots_s_prudent": 220,
+   "estimation": 190,
+   "ecart": 67,
+   "part_echanges": 9,
+   "lecture_entree": 21600
+  },
+  {
+   "modele": "Qwen3 235B-A22B",
+   "config": "PIA-6",
+   "materiel": "PIA-6",
+   "tient": true,
+   "memoire_go": 133,
+   "jetons_s": 722,
+   "mots_s": 510,
+   "mots_s_prudent": 360,
+   "estimation": null,
+   "ecart": null,
+   "part_echanges": 34,
+   "lecture_entree": 103500
+  },
+  {
+   "modele": "Inkling-Small",
+   "config": "PIA-1",
+   "materiel": "2 × PIA-1",
+   "tient": true,
+   "memoire_go": 157,
+   "jetons_s": 918,
+   "mots_s": 640,
+   "mots_s_prudent": 450,
+   "estimation": 300,
+   "ecart": 114,
+   "part_echanges": 8,
+   "lecture_entree": 52400
+  },
+  {
+   "modele": "Inkling-Small",
+   "config": "PIA-6",
+   "materiel": "PIA-6",
+   "tient": true,
+   "memoire_go": 157,
+   "jetons_s": 1454,
+   "mots_s": 1020,
+   "mots_s_prudent": 720,
+   "estimation": 780,
+   "ecart": 30,
+   "part_echanges": 31,
+   "lecture_entree": 251700
+  },
+  {
+   "modele": "Inkling",
+   "config": "PIA-1",
+   "materiel": "5 × PIA-1",
+   "tient": true,
+   "memoire_go": 555,
+   "jetons_s": 274,
+   "mots_s": 190,
+   "mots_s_prudent": 140,
+   "estimation": 100,
+   "ecart": 92,
+   "part_echanges": 3,
+   "lecture_entree": 14800
+  },
+  {
+   "modele": "Inkling",
+   "config": "PIA-6",
+   "materiel": "PIA-6",
+   "tient": true,
+   "memoire_go": 555,
+   "jetons_s": 506,
+   "mots_s": 350,
+   "mots_s_prudent": 260,
+   "estimation": 290,
+   "ecart": 22,
+   "part_echanges": 15,
+   "lecture_entree": 71100
+  }
+ ],
+ "contexte": [
+  {
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "contexte": 2048,
+   "mots_s": 110,
+   "tient": true
+  },
+  {
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "contexte": 8192,
+   "mots_s": 110,
+   "tient": true
+  },
+  {
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "contexte": 32768,
+   "mots_s": 100,
+   "tient": true
+  },
+  {
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "contexte": 131072,
+   "mots_s": 70,
+   "tient": true
+  },
+  {
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "contexte": 2048,
+   "mots_s": 360,
+   "tient": true
+  },
+  {
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "contexte": 8192,
+   "mots_s": 350,
+   "tient": true
+  },
+  {
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "contexte": 32768,
+   "mots_s": 350,
+   "tient": true
+  },
+  {
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "contexte": 131072,
+   "mots_s": 340,
+   "tient": true
+  }
+ ],
+ "utilisateurs": [
+  {
+   "utilisateurs": 1,
+   "mots_s_chacun": 357,
+   "mots_s_total": 360,
+   "tient": true
+  },
+  {
+   "utilisateurs": 4,
+   "mots_s_chacun": 170,
+   "mots_s_total": 680,
+   "tient": true
+  },
+  {
+   "utilisateurs": 16,
+   "mots_s_chacun": 69,
+   "mots_s_total": 1110,
+   "tient": true
+  },
+  {
+   "utilisateurs": 64,
+   "mots_s_chacun": 34,
+   "mots_s_total": 2160,
+   "tient": true
+  },
+  {
+   "utilisateurs": 128,
+   "mots_s_chacun": 29,
+   "mots_s_total": 3670,
+   "tient": true
+  }
+ ],
+ "sensibilite": [
+  {
+   "frais_us": 1.0,
+   "modele": "gpt-oss-120b",
+   "materiel": "PIA-6",
+   "mots_s": 1680
+  },
+  {
+   "frais_us": 1.0,
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "mots_s": 370
+  },
+  {
+   "frais_us": 1.0,
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "mots_s": 110
+  },
+  {
+   "frais_us": 2.0,
+   "modele": "gpt-oss-120b",
+   "materiel": "PIA-6",
+   "mots_s": 1540
+  },
+  {
+   "frais_us": 2.0,
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "mots_s": 350
+  },
+  {
+   "frais_us": 2.0,
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "mots_s": 110
+  },
+  {
+   "frais_us": 5.0,
+   "modele": "gpt-oss-120b",
+   "materiel": "PIA-6",
+   "mots_s": 1250
+  },
+  {
+   "frais_us": 5.0,
+   "modele": "Inkling",
+   "materiel": "PIA-6",
+   "mots_s": 320
+  },
+  {
+   "frais_us": 5.0,
+   "modele": "Llama 3.3 70B",
+   "materiel": "PIA-1",
+   "mots_s": 100
+  }
+ ]
+}

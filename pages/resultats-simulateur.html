@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultats simulateur PIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : rapport de mesures, conclusion d'abord
+   IDEA le relevé de banc d'essai d'un labo de puces, même famille que les fiches PIA
+   PICTURE pour chaque modèle, une échelle horizontale : point noir = estimation papier, barre orange = plage simulée (prudent à bon logiciel)
+   COLOUR aluminium, noir, orange signal
+   TYPE Geist
+   LAYOUT titre et 3 constats en haut, graphique pleine largeur, puis tableaux ; tout s'empile sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#53575e,#a3a8b0);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc2:light-dark(#b83a00,#ff7a3d);--sub:light-dark(#dfe1e4,#26292d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:72ch}.note{font-size:14px;color:var(--mute)}
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.f b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--acc2);margin-bottom:6px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute)}
+.leg i{display:inline-block;width:22px;height:10px;background:var(--acc);border-radius:3px;margin-right:6px;vertical-align:middle}
+.leg i.d{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.r{display:grid;grid-template-columns:13em minmax(0,1fr) 8.5em;gap:12px;align-items:center}
+.r .n{font-size:15px;line-height:1.3}.r .n small{display:block;color:var(--mute);font-size:13px}
+.t{position:relative;height:26px;background:var(--sub);border-radius:4px}
+.t .rg{position:absolute;top:6px;height:14px;background:var(--acc);border-radius:3px}
+.t .dot{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--panel)}
+.r .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.r .v b{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul{padding-left:1.2em}li{margin-bottom:6px;max-width:72ch}
+code{font-size:15px;background:var(--sub);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media(max-width:860px){.finds,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 7.5em}.r .t{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:7px 6px}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Le simulateur confirme les fiches : les vitesses annoncées tiennent, mais Inkling ralentit vite quand plusieurs personnes l'utilisent</h1>
+<p>Le simulateur Python calcule chaque jeton couche par couche : octets lus, calcul, frais fixes, échanges entre puces et tirage au hasard des experts. On l'a lancé sur les 6 modèles, avec un scénario « bon logiciel » et un scénario « prudent ».</p>
+<div class="finds">
+<div class="f"><b>9 sur 9</b>configurations au moins aussi rapides que l'estimation papier avec un bon logiciel, et 7 sur 9 en scénario prudent (les deux exceptions sont sur la PIA-6).</div>
+<div class="f"><b>260 à 350</b>mots/s simulés pour Inkling complet sur la PIA-6 (estimation : 290).</div>
+<div class="f"><b>÷ 2 dès 4 utilisateurs</b>sur Inkling, chacun va deux fois moins vite : plus d'utilisateurs, plus d'experts différents à lire.</div>
+</div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Vitesse pour un utilisateur : la plage simulée est presque toujours au-dessus du point papier</h2>
+<div class="chart" id="ch"><div class="leg"><span><i></i>plage simulée, du prudent au bon logiciel</span><span><i class="d"></i>estimation papier des fiches</span></div></div>
+<p class="note" style="margin-top:8px">Échelle logarithmique, mots par seconde. Conversation de 8 192 jetons, poids NVFP4, cache KV FP8, 1 jeton = 0,7 mot.</p>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap two">
+<div>
+<h2>Ce que le simulateur nous apprend sur la conception</h2>
+<ul>
+<li><b>La PIA-6 est faite pour les gros modèles.</b> Sur les petits (Mistral, gpt-oss), 26 à 40 % du temps part en échanges entre puces : une seule PIA-1 suffit.</li>
+<li><b>Le déséquilibre des experts coûte cher.</b> Inkling choisit 6 experts par mot : en moyenne 1 par puce, mais la puce la plus chargée en reçoit 2,4. À corriger en dupliquant les experts les plus demandés sur plusieurs puces.</li>
+<li><b>La fenêtre glissante d'Inkling marche.</b> De 2 000 à 131 000 jetons de contexte, Inkling ne perd que 5 % de vitesse. Llama 70B, sans fenêtre, en perd 36 %.</li>
+<li><b>Correction de la fiche PIA-6 :</b> « une centaine d'utilisateurs à la fois » reste vrai pour le débit total (3 700 mots/s), mais chacun n'a alors que 29 mots/s.</li>
+</ul>
+</div>
+<div>
+<h2>Plusieurs utilisateurs, Inkling sur PIA-6</h2>
+<div class="scroll"><table><thead><tr><th class="n">Utilisateurs</th><th class="n">Mots/s chacun</th><th class="n">Mots/s au total</th></tr></thead><tbody id="us"></tbody></table></div>
+<h2 style="margin-top:22px">Contexte long</h2>
+<div class="scroll"><table><thead><tr><th>Modèle</th><th class="n">Contexte</th><th class="n">Mots/s</th></tr></thead><tbody id="cx"></tbody></table></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Toutes les configurations</h2>
+<div class="scroll"><table><thead><tr><th>Modèle</th><th>Matériel</th><th class="n">Prudent</th><th class="n">Bon logiciel</th><th class="n">Papier</th><th class="n">Échanges</th></tr></thead><tbody id="all"></tbody></table></div>
+<h2 style="margin-top:28px">Le code</h2>
+<p>Cinq fichiers Python, sans bibliothèque à installer, dans le dossier <code>puce/simulateur</code> du projet. Lancer : <code>python3 lancer.py</code>. Les hypothèses sont en haut de <code>simulateur.py</code> et se changent en une ligne.</p>
+<p class="note">Limites : modèle de temps couche par couche, pas une simulation des transistors. Experts tirés au hasard de façon uniforme. Pour Inkling (grand), 60 couches et largeur 7168 sont supposées puis calées sur les totaux publiés. Décodage spéculatif non compté.</p>
+</div></section>
+<script>
+{
+const R=[{"m": "Mistral Small 24B", "h": "PIA-1", "o": 320, "p": 230, "e": 170, "x": 4}, {"m": "Mistral Small 24B", "h": "PIA-6", "o": 920, "p": 650, "e": null, "x": 26}, {"m": "Llama 3.3 70B", "h": "PIA-1", "o": 110, "p": 80, "e": 60, "x": 2}, {"m": "Llama 3.3 70B", "h": "PIA-6", "o": 340, "p": 240, "e": 190, "x": 19}, {"m": "gpt-oss-120b", "h": "PIA-1", "o": 1280, "p": 860, "e": 490, "x": 13}, {"m": "gpt-oss-120b", "h": "PIA-6", "o": 1540, "p": 1070, "e": null, "x": 40}, {"m": "Qwen3 235B-A22B", "h": "2 × PIA-1", "o": 320, "p": 220, "e": 190, "x": 9}, {"m": "Qwen3 235B-A22B", "h": "PIA-6", "o": 510, "p": 360, "e": null, "x": 34}, {"m": "Inkling-Small", "h": "2 × PIA-1", "o": 640, "p": 450, "e": 300, "x": 8}, {"m": "Inkling-Small", "h": "PIA-6", "o": 1020, "p": 720, "e": 780, "x": 31}, {"m": "Inkling", "h": "5 × PIA-1", "o": 190, "p": 140, "e": 100, "x": 3}, {"m": "Inkling", "h": "PIA-6", "o": 350, "p": 260, "e": 290, "x": 15}],U=[{"utilisateurs": 1, "mots_s_chacun": 357, "mots_s_total": 360, "tient": true}, {"utilisateurs": 4, "mots_s_chacun": 170, "mots_s_total": 680, "tient": true}, {"utilisateurs": 16, "mots_s_chacun": 69, "mots_s_total": 1110, "tient": true}, {"utilisateurs": 64, "mots_s_chacun": 34, "mots_s_total": 2160, "tient": true}, {"utilisateurs": 128, "mots_s_chacun": 29, "mots_s_total": 3670, "tient": true}],C=[{"modele": "Llama 3.3 70B", "materiel": "PIA-1", "contexte": 2048, "mots_s": 110, "tient": true}, {"modele": "Llama 3.3 70B", "materiel": "PIA-1", "contexte": 8192, "mots_s": 110, "tient": true}, {"modele": "Llama 3.3 70B", "materiel": "PIA-1", "contexte": 32768, "mots_s": 100, "tient": true}, {"modele": "Llama 3.3 70B", "materiel": "PIA-1", "contexte": 131072, "mots_s": 70, "tient": true}, {"modele": "Inkling", "materiel": "PIA-6", "contexte": 2048, "mots_s": 360, "tient": true}, {"modele": "Inkling", "materiel": "PIA-6", "contexte": 8192, "mots_s": 350, "tient": true}, {"modele": "Inkling", "materiel": "PIA-6", "contexte": 32768, "mots_s": 350, "tient": true}, {"modele": "Inkling", "materiel": "PIA-6", "contexte": 131072, "mots_s": 340, "tient": true}];
+const f=x=>x.toLocaleString('fr-FR');
+const lo=50,hi=2000,L=x=>(Math.log(x)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*100;
+document.getElementById('ch').insertAdjacentHTML('beforeend',R.filter(r=>r.e).map(r=>`<div class="r"><div class="n">${r.m}<small>${r.h}</small></div><div class="t"><div class="rg" style="left:${L(r.p).toFixed(1)}%;width:${(L(r.o)-L(r.p)).toFixed(1)}%"></div><div class="dot" style="left:${L(r.e).toFixed(1)}%"></div></div><div class="v"><b>${f(r.p)}–${f(r.o)}</b> · ${f(r.e)}</div></div>`).join(''));
+document.getElementById('all').innerHTML=R.map(r=>`<tr><td>${r.m}</td><td>${r.h}</td><td class="n">${f(r.p)}</td><td class="n">${f(r.o)}</td><td class="n">${r.e?f(r.e):'–'}</td><td class="n">${r.x} %</td></tr>`).join('');
+document.getElementById('us').innerHTML=U.map(u=>`<tr><td class="n">${u.utilisateurs}</td><td class="n">${f(u.mots_s_chacun)}</td><td class="n">${f(u.mots_s_total)}</td></tr>`).join('');
+document.getElementById('cx').innerHTML=C.map(c=>`<tr><td>${c.modele} (${c.materiel})</td><td class="n">${f(c.contexte)}</td><td class="n">${f(c.mots_s)}</td></tr>`).join('');
+}
+</script></body></html>

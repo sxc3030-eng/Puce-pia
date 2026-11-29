@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans PIA-6</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : dossier d'ingénierie complet, lisible par un non-expert
+   IDEA le dossier de plans d'un fabricant de puces, sur aluminium, même famille que la fiche PIA-1
+   PICTURE vue de dessus du boîtier : 6 puces de calcul en 2 rangées, 12 piles HBM4E, 2 puces d'E/S, liens entre puces en orange
+   COLOUR aluminium, noir, orange signal pour les liens et le chiffre clé
+   TYPE Geist 700 + Geist
+   LAYOUT titre et verdict en haut, dessin pleine largeur avec chiffres à droite ; sections A à I ; sur téléphone tout s'empile */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#53575e,#a3a8b0);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc2:light-dark(#b83a00,#ff7a3d);--die:light-dark(#2a2d33,#3a3e46);--hbm:light-dark(#5d636d,#5a606a);--sub:light-dark(#cfd2d6,#26292d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:19px;max-width:64ch}
+a{color:var(--acc2)}
+.nav{display:flex;gap:4px;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 11px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--acc)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.pkg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.pkg svg{width:100%;height:auto;display:block}
+.pkg svg text{font-family:Geist,system-ui,sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;align-content:start}
+.kpi{background:var(--panel);padding:15px}
+.kpi b{display:block;font-size:clamp(25px,2.8vw,32px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.hot b{color:var(--acc2)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark strong{color:var(--acc)}
+.dark a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.pick td{background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card p{font-size:15.5px;margin:0}
+.note{font-size:14px;color:var(--mute)}
+ul,ol{padding-left:1.25em;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
+.stackSW{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:12em minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;align-items:baseline}
+.layer b{font-size:15.5px}
+.layer span{font-size:15px}
+.layer.top{border-color:var(--acc)}
+.bars{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 6em;gap:12px;align-items:center}
+.row .nm{font-size:15px;line-height:1.3}
+.row .nm small{display:block;color:var(--mute);font-size:13px}
+.track{height:22px;background:var(--sub);border-radius:4px;overflow:hidden;position:relative}
+.fill{height:100%;background:var(--acc);border-radius:4px;transform-origin:left;animation:grow .9s ease-out both}
+.fill.alt{background:var(--hbm)}
+.row .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}}
+.tl{display:grid;gap:0;border-left:3px solid var(--acc);margin-left:6px}
+.step{position:relative;padding:0 0 18px 22px}
+.step::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--acc)}
+.step h3 span{color:var(--mute);font-weight:500;font-size:14px;margin-left:8px;white-space:nowrap}
+.step p{margin:0;font-size:15.5px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5.4em}.row .track{grid-column:1/-1;grid-row:2}.layer{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:45%}}
+</style>
+</head>
+<body>
+<nav class="nav scroll" aria-label="Sections">
+<a href="#a">A. Ça tient ?</a><a href="#b">B. Architecture</a><a href="#c">C. Liens</a><a href="#d">D. Énergie</a><a href="#e">E. Produit</a><a href="#f">F. Logiciel</a><a href="#g">G. Vitesse</a><a href="#h">H. Fabrication</a><a href="#i">I. Risques</a>
+</nav>
+
+<header class="band">
+<div class="wrap">
+<h1>PIA-6 : six puces et 768 Go dans un seul boîtier, pour faire tourner Inkling en entier à environ 290 mots par seconde</h1>
+<p class="lead">Oui, « 6 dans une » est possible, mais tout juste : ça demande le plus grand boîtier que TSMC prévoit de fabriquer vers 2027, environ 2 000 W et un refroidissement liquide. Ce n'est donc plus une carte pour PC, mais une petite station branchée au PC par un câble PCIe 6.</p>
+<p class="note">Dossier de conception, version 0.1, fait suite à la fiche PIA-1. Tout est sur papier : les chiffres sont des estimations, avec leurs hypothèses à côté.</p>
+<div class="hero">
+<figure class="pkg">
+<svg viewBox="0 0 660 500" role="img" aria-label="Vue de dessus du boîtier PIA-6 : six puces de calcul sur deux rangées, deux piles mémoire au-dessus ou en dessous de chacune, deux puces d'entrées-sorties sur les côtés, liens orange entre les puces">
+<rect x="4" y="4" width="652" height="492" rx="14" fill="var(--sub)" stroke="var(--line)"/>
+<rect x="22" y="22" width="616" height="456" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+<text x="34" y="44" font-size="14" fill="var(--mute)">Interposeur CoWoS-L, environ 9 fois la taille d'une gravure</text>
+<defs>
+<g id="hb"><rect width="62" height="74" rx="5" fill="var(--hbm)"/><rect width="62" height="4" fill="#fff" opacity=".2"/><text x="31" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">HBM4E</text><text x="31" y="54" text-anchor="middle" font-size="12" fill="#fff">64 Go</text></g>
+<g id="die"><rect width="136" height="118" rx="6" fill="var(--die)"/><rect width="136" height="5" fill="#fff" opacity=".14"/><rect x="12" y="16" width="112" height="56" rx="3" fill="var(--acc)"/><path d="M12 35h112M12 54h112M40 16v56M68 16v56M96 16v56" stroke="#140700" stroke-opacity=".3"/><rect x="12" y="80" width="112" height="26" rx="3" fill="#6b7280"/></g>
+</defs>
+<g id="links" stroke="var(--acc)" stroke-width="7" stroke-linecap="round">
+<path d="M246 184h22M410 184h22M246 316h22M410 316h22M178 245v12M340 245v12M502 245v12"/>
+</g>
+<g id="io" fill="#4b5059"><rect x="40" y="160" width="56" height="180" rx="6"/><rect x="580" y="160" width="50" height="180" rx="6"/></g>
+<path d="M96 250h14M570 250h10" stroke="var(--mute)" stroke-width="4"/>
+<text x="68" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">E/S</text><text x="68" y="258" text-anchor="middle" font-size="11.5" fill="#fff">PCIe 6</text>
+<text x="605" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">E/S</text><text x="605" y="258" text-anchor="middle" font-size="11" fill="#fff">liens</text>
+</svg>
+<figcaption class="note" style="padding:8px 4px 0">Chaque puce de calcul a ses 2 piles mémoire juste à côté. Les traits orange sont les liens entre puces (4 To/s chacun).</figcaption>
+</figure>
+<div class="kpis">
+<div class="kpi hot"><b>768 Go</b><span>HBM4E, 12 piles de 64 Go, comme 6 PIA-1</span></div>
+<div class="kpi hot"><b>30 To/s</b><span>débit mémoire total</span></div>
+<div class="kpi"><b>9 600 TOPS</b><span>calcul FP4 dense, 6 puces de 400 mm²</span></div>
+<div class="kpi"><b>≈ 2 kW</b><span>typique 1,9 kW, max 2,2 kW</span></div>
+<div class="kpi"><b>290 mots/s</b><span>Inkling complet, un utilisateur, estimé</span></div>
+<div class="kpi"><b>≈ 2028</b><span>première puce possible, au plus tôt</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band dark" id="a">
+<div class="wrap">
+<h2>A. Est-ce que 6 puces tiennent dans un seul boîtier ? Oui, si on rétrécit chaque puce de 600 à 400 mm²</h2>
+<p>Copier 6 fois la PIA-1 telle quelle donnerait 3 600 mm² de calcul et 24 piles mémoire : environ 9 000 mm² en tout, plus grand que tout ce que TSMC sait assembler. On a donc gardé la même idée avec des puces plus petites et des piles mémoire plus grosses. <strong>TSMC annonce pour 2027 des interposeurs d'environ 9 fois la taille d'une gravure, avec 12 piles HBM4 sur un support de 120 × 120 mm.</strong> C'est exactement le format de la PIA-6.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Option</th><th>Ce que c'est</th><th class="n">Mémoire</th><th class="n">Conso.</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td data-l="Option">6 cartes PIA-1</td><td data-l="Quoi">6 cartes séparées, reliées par câbles</td><td data-l="Mémoire" class="n">768 Go</td><td data-l="Conso." class="n">2,1 kW</td><td data-l="Verdict">Plus simple, mais les liens par câble ralentissent : environ 100 à 300 mots/s sur Inkling</td></tr>
+<tr class="pick"><td data-l="Option"><b>PIA-6, un boîtier</b></td><td data-l="Quoi">6 puces de calcul et 12 piles HBM4E sur un seul interposeur</td><td data-l="Mémoire" class="n">768 Go</td><td data-l="Conso." class="n">1,9 kW</td><td data-l="Verdict"><b>Retenue</b> : liens 10 fois plus rapides et plus courts, environ 290 mots/s</td></tr>
+<tr><td data-l="Option">Une puce grande comme une galette</td><td data-l="Quoi">Tout sur une galette de silicium entière</td><td data-l="Mémoire" class="n">≈ 44 Go SRAM</td><td data-l="Conso." class="n">&gt; 15 kW</td><td data-l="Verdict">Rejetée : on ne peut pas y coller de HBM, et 44 Go ne suffisent pas pour Inkling</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="b">
+<div class="wrap two">
+<div>
+<h2>B. Architecture : six puces identiques qui se partagent le travail comme une seule</h2>
+<p>Chaque puce de calcul est une PIA-1 allégée : même cœurs matriciels FP4, même moteur d'attention, même routeur MoE, mais 400 mm² au lieu de 600 et 128 Mo de SRAM au lieu de 256. Pour le logiciel, les 6 puces forment une seule grosse puce avec 768 Go de mémoire.</p>
+<p>Pour Inkling, on répartit les 256 « experts » du modèle : environ 43 experts par puce, avec les poids d'attention et les 2 experts toujours actifs découpés entre les 6. Chaque mot passe sur toutes les puces en même temps, au lieu d'aller d'une carte à l'autre.</p>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>Une puce de calcul</th><th class="n">Valeur</th></tr></thead>
+<tbody>
+<tr><td>Gravure, surface</td><td class="n">TSMC N2, 400 mm²</td></tr>
+<tr><td>Cœurs matriciels</td><td class="n">2 730 (43 grappes)</td></tr>
+<tr><td>Calcul FP4 / FP8</td><td class="n">1 600 / 800 TOPS</td></tr>
+<tr><td>SRAM</td><td class="n">128 Mo</td></tr>
+<tr><td>Mémoire attachée</td><td class="n">2 × 64 Go, 5 To/s</td></tr>
+<tr><td>Contrôle</td><td class="n">4 RISC-V</td></tr>
+<tr><td>Ports puce-à-puce</td><td class="n">3 côtés, 4 To/s chacun</td></tr>
+<tr><td><b>Total des 6</b></td><td class="n"><b>9 600 TOPS · 768 Mo SRAM</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="c" style="background:var(--panel)">
+<div class="wrap">
+<h2>C. Les liens entre puces font toute la différence par rapport à 6 cartes</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Lien</th><th>Technologie</th><th class="n">Débit</th><th class="n">Délai</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td data-l="Lien">Puce ↔ puce (7 liens)</td><td data-l="Techno">UCIe dans l'interposeur</td><td data-l="Débit" class="n">4 To/s</td><td data-l="Délai" class="n">≈ 20 ns</td><td data-l="Rôle">Échanger les résultats à chaque couche du modèle</td></tr>
+<tr><td data-l="Lien">Puce ↔ sa mémoire</td><td data-l="Techno">HBM4E, 2 048 fils par pile</td><td data-l="Débit" class="n">2,5 To/s par pile</td><td data-l="Délai" class="n">≈ 100 ns</td><td data-l="Rôle">Lire les poids du modèle</td></tr>
+<tr><td data-l="Lien">Boîtier ↔ PC</td><td data-l="Techno">PCIe 6.0 x16 + CXL 3, par câble</td><td data-l="Débit" class="n">64 Go/s par sens</td><td data-l="Délai" class="n">≈ 1 µs</td><td data-l="Rôle">Envoyer les questions, recevoir le texte, charger le modèle (600 Go en 10 s)</td></tr>
+<tr><td data-l="Lien">Boîtier ↔ boîtier</td><td data-l="Techno">8 ports série 224 Gb/s</td><td data-l="Débit" class="n">800 Go/s</td><td data-l="Délai" class="n">≈ 1 µs</td><td data-l="Rôle">Relier 2 à 4 PIA-6 pour des modèles encore plus gros</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">Comparaison : entre 6 cartes séparées, chaque échange passe par un câble à environ 400 Go/s avec quelques microsecondes de délai. Inkling fait des dizaines d'échanges par mot, d'où l'écart de vitesse.</p>
+</div>
+</section>
+
+<section class="band" id="d">
+<div class="wrap two">
+<div>
+<h2>D. Alimentation et refroidissement : 2 000 W à évacuer sur la surface d'une main</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Poste</th><th class="n">Puissance</th></tr></thead>
+<tbody>
+<tr><td>6 puces de calcul × 220 W</td><td class="n">1 320 W</td></tr>
+<tr><td>12 piles HBM4E × 30 W</td><td class="n">360 W</td></tr>
+<tr><td>2 puces d'E/S × 60 W</td><td class="n">120 W</td></tr>
+<tr><td>Pertes de conversion (≈ 5 %)</td><td class="n">100 W</td></tr>
+<tr><td><b>Total typique</b></td><td class="n"><b>1 900 W</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<h3>Le courant</h3>
+<p>Les puces tournent sous environ 0,75 V. 1 300 W à 0,75 V, c'est plus de 1 700 ampères. Impossible à amener par des fils : on amène du 48 V jusqu'au boîtier, puis des convertisseurs collés juste sous les puces (alimentation verticale) descendent à 0,75 V sur les derniers millimètres.</p>
+<h3>La chaleur</h3>
+<p>Plaque froide en cuivre posée sur tout le boîtier, eau à environ 4 litres par minute, radiateur de 3 × 360 mm avec ventilateurs lents. L'air seul ne suffit pas au-delà d'environ 1 000 W.</p>
+<h3>La prise murale</h3>
+<p>Une prise ordinaire de 120 V et 15 A ne fournit qu'environ 1 440 W en continu. Il faut un circuit de 240 V (comme une sécheuse) ou une prise de 20 A dédiée.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="e" style="background:var(--panel)">
+<div class="wrap">
+<h2>E. Le produit : un module de calcul dans une station à côté du PC</h2>
+<div class="cards">
+<div class="card"><h3>1. Le boîtier PIA-6</h3><p>Support de 120 × 120 mm, couvercle en cuivre, environ 9 000 billes de soudure dessous.</p></div>
+<div class="card"><h3>2. Le module</h3><p>Carte de 20 couches, format proche d'OAM (environ 102 × 165 mm), avec les convertisseurs 48 V vers 0,75 V et une puce de gestion.</p></div>
+<div class="card"><h3>3. La station</h3><p>Caisson de la taille d'une tour de PC : module, plaque froide, pompe, radiateur, bloc d'alimentation de 2 800 W titane.</p></div>
+<div class="card"><h3>4. Le lien au PC</h3><p>Câble PCIe 6 x16 vers une carte adaptatrice dans le PC Intel Core Ultra. Le PC voit la PIA-6 comme un accélérateur.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="f">
+<div class="wrap two">
+<div>
+<h2>F. Logiciel et pilote : autant de travail que la puce elle-même</h2>
+<p>Sans logiciel, la puce ne sert à rien. Le plan est de se brancher sur les outils que les gens utilisent déjà (vLLM, llama.cpp, PyTorch), pour qu'on puisse lancer Inkling avec une seule commande.</p>
+<p>Ordre de développement : simulateur d'abord (il sert à écrire le logiciel avant que la puce existe), puis pilote et compilateur sur FPGA, puis tout le reste sur la vraie puce.</p>
+</div>
+<div class="stackSW">
+<div class="layer top"><b>Applications</b><span>Ton programme, une interface de discussion, une API compatible OpenAI</span></div>
+<div class="layer"><b>Serveur de modèles</b><span>Extension pour vLLM et llama.cpp : gestion des utilisateurs, du cache KV par pages</span></div>
+<div class="layer"><b>Convertisseur</b><span>Prend les fichiers d'Inkling (safetensors, NVFP4) et les range au format de la puce</span></div>
+<div class="layer"><b>Compilateur</b><span>Transforme le modèle PyTorch en programme pour les 6 puces et décide quel expert va où</span></div>
+<div class="layer"><b>Bibliothèque de noyaux</b><span>Multiplication FP4, attention, routage MoE, échanges entre puces, écrits à la main et optimisés</span></div>
+<div class="layer"><b>Pilote</b><span>Module Linux (puis Windows) : mémoire, PCIe, CXL, erreurs, mises à jour</span></div>
+<div class="layer"><b>Micrologiciel</b><span>Sur les 24 cœurs RISC-V : démarrage, planification, températures, consommation</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="g" style="background:var(--panel)">
+<div class="wrap">
+<h2>G. Vitesse : Inkling complet à environ 290 mots par seconde, presque 3 fois plus que 6 cartes simples</h2>
+<div class="two">
+<div class="bars" id="bars" aria-label="Vitesse estimée en mots par seconde, un utilisateur"></div>
+<div>
+<h3>Hypothèses</h3>
+<ul>
+<li>Débit mémoire utilisable : 70 % de 30 To/s, soit 21 To/s.</li>
+<li>Poids en NVFP4 : 0,56 octet par paramètre. Inkling lit 41 milliards de paramètres actifs par mot, soit 23 Go.</li>
+<li>Efficacité réelle : 45 % du plafond pour Inkling, 36 % pour Inkling-Small (plus le modèle est léger, plus les échanges entre puces pèsent), 50 % pour Llama.</li>
+<li>1 jeton ≈ 0,7 mot. Un utilisateur, conversation courte.</li>
+<li>La barre grise montre 6 cartes PIA-1 séparées, avec la méthode simple (une couche après l'autre).</li>
+</ul>
+<p>Lire un texte d'entrée : environ 45 000 jetons par seconde sur Inkling (82 milliards d'opérations par jeton, 40 % d'efficacité). Avec plusieurs utilisateurs, la PIA-6 peut en servir une centaine à la fois.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="h">
+<div class="wrap two">
+<div>
+<h2>H. De l'idée à la puce : environ 3 à 4 ans et 500 à 900 millions de dollars</h2>
+<div class="tl">
+<div class="step"><h3>1. Architecture et simulateur <span>6 mois · 2 à 5 M$</span></h3><p>5 à 10 personnes. Le simulateur Python confirme les vitesses de ce dossier.</p></div>
+<div class="step"><h3>2. Conception en Verilog <span>12 à 18 mois</span></h3><p>50 à 150 ingénieurs. Chaque bloc est écrit puis vérifié par des millions de tests.</p></div>
+<div class="step"><h3>3. Prototype FPGA et émulation <span>6 à 12 mois, en parallèle</span></h3><p>Des morceaux de la puce tournent sur FPGA ; le logiciel commence dessus.</p></div>
+<div class="step"><h3>4. Dessin physique en 2 nm <span>9 à 12 mois</span></h3><p>Placement de milliards de transistors. Les licences d'outils coûtent des dizaines de M$.</p></div>
+<div class="step"><h3>5. Envoi en fabrication <span>masques 30 à 50 M$</span></h3><p>TSMC grave les puces de calcul (N2) et d'E/S (N3) ; environ 4 mois d'usine.</p></div>
+<div class="step"><h3>6. Assemblage du boîtier <span>2 à 3 mois</span></h3><p>Chaque puce est testée seule, puis assemblée avec les 12 piles HBM4E sur l'interposeur.</p></div>
+<div class="step"><h3>7. Mise en route et logiciel <span>6 à 12 mois</span></h3><p>Premiers tests, corrections, souvent une deuxième version de la puce, puis certifications.</p></div>
+</div>
+</div>
+<div>
+<h3>Coût estimé d'une unité, une fois en production</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Pièce</th><th class="n">Coût estimé</th></tr></thead>
+<tbody>
+<tr><td>768 Go HBM4E (15 à 25 $/Go)</td><td class="n">12 000 à 19 000 $</td></tr>
+<tr><td>6 puces N2 de 400 mm²</td><td class="n">2 000 à 3 500 $</td></tr>
+<tr><td>2 puces d'E/S N3</td><td class="n">300 à 500 $</td></tr>
+<tr><td>Interposeur, assemblage, tests</td><td class="n">4 000 à 7 000 $</td></tr>
+<tr><td>Module, refroidissement, station</td><td class="n">2 000 à 3 500 $</td></tr>
+<tr><td><b>Total par station</b></td><td class="n"><b>20 000 à 33 000 $</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">Ordres de grandeur tirés de chiffres publics de l'industrie, pas de devis. La mémoire représente plus de la moitié du coût. Le coût total de développement inclut l'équipe, les outils, les masques, une seconde version de la puce et le logiciel.</p>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="i">
+<div class="wrap two">
+<div>
+<h2>I. Les quatre plus grands risques</h2>
+<ol>
+<li><strong>Les piles HBM4E de 64 Go</strong> sont prévues vers 2027-2028. Avec des piles de 48 Go, on n'a que 576 Go : Inkling (600 Go) ne tient plus et il faudrait 16 piles.</li>
+<li><strong>La capacité d'assemblage</strong> CoWoS de TSMC est réservée en priorité aux grands clients comme NVIDIA. Une jeune entreprise doit négocier des années à l'avance.</li>
+<li><strong>Le rendement</strong> : si une seule des 18 pièces du boîtier est mauvaise, tout le boîtier est perdu. Il faut tester chaque puce avant l'assemblage.</li>
+<li><strong>Le logiciel</strong> : la vitesse de 290 mots/s dépend d'un compilateur très bien fait. C'est l'hypothèse la plus fragile du dossier.</li>
+</ol>
+</div>
+<div>
+<h3 style="color:var(--acc)">Prochaines étapes possibles (avec ton accord)</h3>
+<p>Étape 2 : le simulateur Python, qui vérifierait la vitesse de la PIA-1 et de la PIA-6 sur Inkling. Étape 3 : un cœur matriciel FP4 en Verilog sur FPGA. Étape 4 : le dossier investisseurs, avec les coûts ci-dessus détaillés.</p>
+<p>Sources pour les limites d'assemblage et Inkling : <a href="https://www.tomshardware.com/tech-industry/tsmc-to-build-massive-chips-twice-the-size-of-todays-largest-that-draw-thousands-of-watts-of-power-120x120mm-chips-with-12-hbm4e-stacks-in-2027">Tom's Hardware</a>, <a href="https://www.trendforce.com/news/2024/11/29/news-tsmc-on-track-to-qualify-ultra-large-cowos-with-9x-reticle-sizes-12-hbm4-stacks-by-2027/">TrendForce</a>, <a href="https://huggingface.co/blog/thinkingmachines-inkling">Hugging Face (Inkling)</a>.</p>
+<footer>PIA-6 est un nom de travail pour une puce hypothétique.</footer>
+</div>
+</div>
+</section>
+
+<script>
+{
+const svg=document.querySelector('.pkg svg');
+const NS='http://www.w3.org/2000/svg';
+const use=(id,x,y)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+id);u.setAttribute('x',x);u.setAttribute('y',y);return u};
+const xs=[110,272,434];
+const g=document.createElementNS(NS,'g');
+xs.forEach((x,i)=>{
+ g.appendChild(use('die',x,126));g.appendChild(use('die',x,257));
+ g.appendChild(use('hb',x+2,50));g.appendChild(use('hb',x+72,50));
+ g.appendChild(use('hb',x+2,383));g.appendChild(use('hb',x+72,383));
+});
+svg.insertBefore(g,document.getElementById('links'));
+const t=(x,y,s)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('font-size','13');e.setAttribute('fill','#fff');e.textContent=s;return e};
+xs.forEach((x,i)=>{svg.appendChild(t(x+68,126+101,'Calcul '+(i+1)));svg.appendChild(t(x+68,257+101,'Calcul '+(i+4)))});
+
+const BW=30e12*.7,B=.5625,W=.7,one=8e12*.7;
+const M=[
+ {n:"Inkling",s:"975 G, 41 G actifs",a:41,e:.45,sep:100},
+ {n:"Inkling-Small",s:"276 G, 12 G actifs",a:12,e:.36,sep:300},
+ {n:"Llama 3.3 70B",s:"dense",a:70,e:.5,sep:60,one:1}
+];
+const r=M.map(m=>({...m,w:BW/(m.a*B*1e9)*m.e*W}));
+const max=Math.max(...r.map(x=>x.w));
+const f=x=>(Math.round(x/10)*10).toLocaleString('fr-FR');
+document.getElementById('bars').innerHTML=r.map(x=>`<div class="row"><div class="nm">${x.n}<small>${x.s}</small></div><div class="track"><div class="fill" style="width:${(x.w/max*100).toFixed(1)}%"></div></div><div class="v">${f(x.w)} mots/s</div></div><div class="row"><div class="nm"><small>${x.one?"1 carte PIA-1":"6 cartes PIA-1"}</small></div><div class="track"><div class="fill alt" style="width:${(x.sep/max*100).toFixed(1)}%"></div></div><div class="v" style="font-weight:500">${f(x.sep)}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
